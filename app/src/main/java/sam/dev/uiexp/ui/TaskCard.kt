@@ -31,6 +31,10 @@ import androidx.compose.ui.unit.dp
 import sam.dev.uiexp.data.DummyData
 import sam.dev.uiexp.data.Priority
 import sam.dev.uiexp.data.Task
+import java.text.SimpleDateFormat
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Date
 
 @Composable
 fun TaskCard(
@@ -38,27 +42,21 @@ fun TaskCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {}
 ) {
-
     val priorityColor = when (task.priority) {
         Priority.HIGH -> Color(0xFFE53935)
         Priority.MEDIUM -> Color(0xFFFB8C00)
         Priority.LOW -> Color(0xFF43A047)
     }
-
     Card(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-
         shape = RoundedCornerShape(20.dp),
-
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp
         )
     ) {
-
         Row {
-
             // Priority indicator stripe
             Box(
                 modifier = Modifier
@@ -66,16 +64,13 @@ fun TaskCard(
                     .fillMaxHeight()
                     .background(priorityColor)
             )
-
             Column(
                 modifier = Modifier
-                    .padding(16.dp)
+                    .padding(4.dp)
                     .weight(1f),
-
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                //verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-
-                // Header
+               // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement =
@@ -83,9 +78,7 @@ fun TaskCard(
                     verticalAlignment =
                         Alignment.CenterVertically
                 ) {
-
                     PriorityChip(task.priority)
-
                     IconButton(
                         onClick = { }
                     ) {
@@ -95,59 +88,47 @@ fun TaskCard(
                         )
                     }
                 }
-
                 // Title
                 Text(
                     text = task.title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-
                 // Description
                 Text(
                     text = task.description,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
+                    maxLines = 5,
                     overflow = TextOverflow.Ellipsis
                 )
-
                 // Assignee + Due Date
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-
                     AssigneeAvatar(task.assignedTo)
-
                     Spacer(Modifier.width(8.dp))
-
                     Text(
                         task.assignedTo,
                         style = MaterialTheme.typography.bodyMedium
                     )
-
                     Spacer(Modifier.weight(1f))
-
                     Text(
-                        "Due Jun 12",
+                        formatDate(task.endDate),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-
                 // Footer
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-
                     StatusChip(task.status)
-
                     Spacer(Modifier.weight(1f))
-
                     Text(
                         text = "💬 ${task.commentCount}",
                         style = MaterialTheme.typography.bodyMedium
@@ -157,13 +138,15 @@ fun TaskCard(
         }
     }
 }
+fun formatDate(dateTime: LocalDateTime): String {
+    val formatter = DateTimeFormatter.ofPattern("dd-MMM-yyyy")
+    return dateTime.format(formatter)
+}
 
 @Preview(showBackground = true)
 @Composable
 fun TaskCardPreview() {
-
     MaterialTheme {
-
         TaskCard(
             DummyData.generateTasks(1).first()
         )

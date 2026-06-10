@@ -30,30 +30,33 @@ import sam.dev.uiexp.data.Comment
 import sam.dev.uiexp.data.DummyData
 import sam.dev.uiexp.data.Task
 
+
 @Composable
 fun TaskDashboardScreen() {
-
     val tasks = remember {
         DummyData.generateTasks()
     }
-
+    TaskDashboard(tasks)
+}
+@Composable
+fun TaskDashboard(tasks: List<Task>) {
+    val tasks = remember {
+        tasks
+    }
     val comments = remember {
         DummyData.generateComments(1)
     }
-
     LazyColumn {
-
         item {
             Text(
                 "Latest Tasks",
                 style = MaterialTheme.typography.headlineSmall
             )
         }
-
-        items(tasks.take(5)) {
+        items(tasks.take(1)) {
             TaskCard(it)
+            Spacer(Modifier.height(4.dp))
         }
-
         item {
             Spacer(Modifier.height(16.dp))
             Text(
@@ -61,11 +64,10 @@ fun TaskDashboardScreen() {
                 style = MaterialTheme.typography.headlineSmall
             )
         }
-
-        items(tasks.filter { it.completed }.take(5)) {
+        items(tasks.filter { it.completed }.take(1)) {
             TaskCard(it)
+            Spacer(Modifier.height(4.dp))
         }
-
         item {
             Spacer(Modifier.height(16.dp))
             Text(
@@ -73,7 +75,6 @@ fun TaskDashboardScreen() {
                 style = MaterialTheme.typography.headlineSmall
             )
         }
-
         items(comments) {
             CommentCard(it)
         }
@@ -83,9 +84,8 @@ fun TaskDashboardScreen() {
 @Preview(showBackground = true)
 @Composable
 fun TaskDashboardPreview() {
-
     MaterialTheme {
-        TaskDashboardScreen()
+        TaskDashboard(DummyData.generateTasks())
     }
 }
 
